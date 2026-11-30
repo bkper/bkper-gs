@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* `Transaction.setUrls()` with an empty array or no value now sends `urls: []` to clear the urls, instead of sending `null`
+
 ## v3.47.0 — 2026-08-14
 
 * Added `Book.getTransactionsByIds()` to retrieve complete transactions by ID in sequential batches of up to 200

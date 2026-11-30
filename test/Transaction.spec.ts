@@ -41,4 +41,37 @@ describe('Transaction', () => {
 
     });
 
+    describe('#setUrls()', () => {
+
+        const sentUrls = (transaction: Transaction) => JSON.parse(JSON.stringify(transaction.payload)).urls;
+
+        it('should send an empty list when clearing urls', () => {
+            let transaction = new Transaction();
+            transaction.payload = { urls: ['https://a.com'] };
+
+            transaction.setUrls([]);
+
+            expect(sentUrls(transaction)).to.deep.equal([]);
+        });
+
+        it('should send an empty list when given no urls', () => {
+            let transaction = new Transaction();
+            transaction.payload = { urls: ['https://a.com'] };
+
+            transaction.setUrls(null);
+
+            expect(sentUrls(transaction)).to.deep.equal([]);
+        });
+
+        it('should replace existing urls', () => {
+            let transaction = new Transaction();
+            transaction.payload = { urls: ['https://a.com'] };
+
+            transaction.setUrls(['https://b.com']);
+
+            expect(sentUrls(transaction)).to.deep.equal(['https://b.com']);
+        });
+
+    });
+
 });

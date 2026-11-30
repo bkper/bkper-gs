@@ -135,12 +135,12 @@ class Transaction extends ResourceProperty<bkper.Transaction> {
     /**
      * Set the Transaction urls. Url starts with https://
      * 
-     * @param urls The urls array.
+     * @param urls The urls array. An empty array clears the urls.
      * 
      * @returns This Transaction, for chainning.
      */
     public setUrls(urls: string[]): Transaction {
-        this.payload.urls = null;
+        this.payload.urls = [];
         if (urls) {
             urls.forEach(url => {
                 this.addUrl(url);
